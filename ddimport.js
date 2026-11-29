@@ -6,7 +6,7 @@ Hooks.once("init", registerAnimatedDoorSettings);
 
 Hooks.on("renderSceneDirectory", async (app, html) => {
   let button = document.createElement("button");
-  button.innerHTML = "<i class='fas fa-file-import'></i> AD Universal Battlemap Import";
+  button.innerHTML = "<i class='fas fa-file-import'></i>AI Universal Battlemap Importer for Animated Doors";
   button.addEventListener("click", ev => {
     new DDImporter().render(true);
   })
@@ -15,7 +15,7 @@ Hooks.on("renderSceneDirectory", async (app, html) => {
 })
 
 Hooks.on("init", () => {
-  game.settings.register("dd-import-ad-v13", "importSettings", {
+  game.settings.register("dd-import-ad-v13-ai", "importSettings", {
     name: "Dungeondraft Default Path",
     scope: "world",
     config: false,
@@ -50,11 +50,11 @@ Hooks.on("init", () => {
 export class DDImporter extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.api.ApplicationV2) {
 
   static DEFAULT_OPTIONS = {
-    id: "dd-import-ad-v13",
+    id: "dd-import-ad-v13-ai",
     tag: "form",
     classes: ["standard-form"],
     window: {
-      title: "AD Universal Battlemap Importer",
+      title: "AI Universal Battlemap Importer for Animated Doors",
       resizable: true
     },
     position: {
@@ -75,7 +75,7 @@ export class DDImporter extends foundry.applications.api.HandlebarsApplicationMi
   /** @override */
   static PARTS = {
     form: {
-      template: "modules/dd-import-ad-v13/importer.hbs",
+      template: "modules/dd-import-ad-v13-ai/importer.hbs",
       scrollable: [""]
     },
     footer: {
@@ -86,7 +86,7 @@ export class DDImporter extends foundry.applications.api.HandlebarsApplicationMi
 
   async _prepareContext() {
     let context = await super._prepareContext();
-    let settings = game.settings.get("dd-import-ad-v13", "importSettings")
+    let settings = game.settings.get("dd-import-ad-v13-ai", "importSettings")
 
     context.dataSources = {
       data: "User Data",
@@ -185,7 +185,7 @@ export class DDImporter extends foundry.applications.api.HandlebarsApplicationMi
           padding, fidelity, offset, objectWalls, source, bucket, path,
           toWebp, quality: Number(webpQuality)
         }, DDImporter);
-        await game.settings.set("dd-import-ad-v13", "importSettings", {
+        await game.settings.set("dd-import-ad-v13-ai", "importSettings", {
           source, bucket, path, offset, padding, fidelity, multiImageMode: mode,
           webpConversion: toWebp, webpQuality, wallsAroundFiles,
           useCustomPixelsPerGrid, defaultCustomPixelsPerGrid: customPixelsPerGrid,
@@ -197,7 +197,7 @@ export class DDImporter extends foundry.applications.api.HandlebarsApplicationMi
       if (files.length > 1 && files.some(f => f.animated_doors)) {
         throw new Error("Use Levels layout for multiple files with animated doors. Image stitching supports ordinary UVTT files only.");
       }
-      await uploadAnimatedDoorAssets(files, {path, source, bucket});
+      await uploadAnimatedDoorAssets(files, { path, source, bucket });
 
       // keep the original filename if it is only one file at all
       if (files.length == 0) {
@@ -371,7 +371,7 @@ export class DDImporter extends foundry.applications.api.HandlebarsApplicationMi
       ui.notifications.notify("Creating scene")
       await DDImporter.DDImport(files, aggregated, sceneName, fileName, path, fidelity, offset, padding, image_type, bucket, game.data.files.s3?.endpoint, source, pixelsPerGrid)
 
-      game.settings.set("dd-import-ad-v13", "importSettings", {
+      game.settings.set("dd-import-ad-v13-ai", "importSettings", {
         source: source,
         bucket: bucket,
         path: path,
@@ -806,7 +806,7 @@ export class DDImporter extends foundry.applications.api.HandlebarsApplicationMi
             ((door.bounds[1].x - originX) * pixelsPerGrid) + offsetX,
             ((door.bounds[1].y - originY) * pixelsPerGrid) + offsetY
           ],
-          door: game.settings.get("dd-import-ad-v13", "openableWindows") ? 1 : (door.closed ? 1 : 0), // If openable windows - all portals should be doors, otherwise, only portals that "block light" should be openable (doors)
+          door: game.settings.get("dd-import-ad-v13-ai", "openableWindows") ? 1 : (door.closed ? 1 : 0), // If openable windows - all portals should be doors, otherwise, only portals that "block light" should be openable (doors)
           light: door.closed ? CONST.WALL_SENSE_TYPES.NORMAL : CONST.WALL_SENSE_TYPES.PROXIMITY,
           sight: door.closed ? CONST.WALL_SENSE_TYPES.NORMAL : CONST.WALL_SENSE_TYPES.PROXIMITY,
           threshold: door.closed ? {} : { attenuation: true, light: 10, sight: 10 }

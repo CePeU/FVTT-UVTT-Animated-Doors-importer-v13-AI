@@ -3,11 +3,14 @@
 Local version **1.1.1** supports current Animated Doors **schema-10** exports.
 This was so far only tested on the latest and last Foundry VTT v13.351 version.
 This implementation targets the installed Levels 6.1.0 and Wall Height 7.0.8 APIs
-from the Ripper Levels module.
+from the TheRipper93 Levels module.
 
 This importer does TWO things:
 a) It allows for levels import from Dungeondraft if an UVTT file was created with the Animated Doors mod
 b) It allows for animated doors in Foundry VTT
+
+You need to use the Dungeondraft mod Animated Doors to use the level export or the animated doors: 
+https://github.com/CePeU/Animated-Doors
 
 ## How to install
 
@@ -31,7 +34,7 @@ https://github.com/CePeU/FVTT-UVTT-Animated-Doors-importer-v13-AI/releases/lates
 Click install and it should install the module
 
 ### General install steps
-Enable **Levels** and **Wall Height** modules from Ripper when importing multiple floors.
+Enable **Levels** and **Wall Height** modules from TTheRipper93 when importing multiple floors.
 Restart Foundry and enable this module
 
 ## Export from Animated Doors
