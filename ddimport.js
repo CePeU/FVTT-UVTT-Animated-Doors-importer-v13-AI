@@ -37,7 +37,7 @@ Hooks.on("init", () => {
     }
   })
 
-  game.settings.register("dd-import-ad-v13", "openableWindows", {
+  game.settings.register("dd-import-ad-v13-ai", "openableWindows", {
     name: "Openable Windows",
     hint: "Should windows be openable? Note that you can make portals import as windows by unchecking 'block light' in Dungeondraft",
     scope: "world",
