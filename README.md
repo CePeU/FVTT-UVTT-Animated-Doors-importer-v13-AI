@@ -1,3 +1,6 @@
+
+![GitHub Downloads (specific asset, latest release)](https://img.shields.io/github/downloads/CePeU/FVTT-UVTT-Animated-Doors-importer-v13-AI/latest/dd-import-ad-v13-ai.zip)
+
 # Animated Doors Universal VTT AND Levels Importer for Foundry v13
 
 Local version **1.1.1** supports current Animated Doors **schema-10** exports.
